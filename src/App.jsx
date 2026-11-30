@@ -15,6 +15,7 @@ import BlogPostCanYouUseDownloadedFacebookVideosYoutube from './pages/BlogPostCa
 import BlogPostConvertFacebookVideosReelsShorts from './pages/BlogPostConvertFacebookVideosReelsShorts';
 import BlogPostTrimEditFacebookVideos from './pages/BlogPostTrimEditFacebookVideos';
 import UserGuide from './pages/UserGuide';
+import HomeGuide from './pages/HomeGuide';
 import SEO from './components/SEO';
 import { BLOG_POSTS } from './data/blogPostsList';
 import { buildHomeJsonLd, HOME_DESC, HOME_FAQS, HOME_TITLE, SITE_NAME } from './data/pageSchemas';
@@ -348,6 +349,7 @@ function HomePage() {
         jsonLd={buildHomeJsonLd()}
       />
       <HomeHero />
+      <HomeGuide />
       <Topics />
       <LatestGuides />
       <Workflow />
