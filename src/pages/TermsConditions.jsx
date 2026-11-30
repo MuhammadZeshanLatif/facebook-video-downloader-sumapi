@@ -8,9 +8,9 @@ function TermsConditions() {
   return (
     <>
       <SEO
-        title="Terms of Service - FB Video Downloaders"
-        description="Read the terms of service for FB Video Downloaders. Understand the rules for using our free tool to download public Facebook videos and Reels responsibly."
-        keywords="facebook video downloader terms of service, fb video downloaders terms, terms and conditions, usage policy, facebook downloader legal"
+        title="Terms of Service - FB Video Guides"
+        description="The terms that apply when you read and use the guides published on FB Video Guides."
+        keywords="fb video guides terms, terms and conditions, website terms"
         ogUrl="https://fbvideodownloaders.com/terms-conditions"
         jsonLd={buildTermsJsonLd()}
       />
@@ -28,21 +28,22 @@ function TermsConditions() {
             <div className="fb-tool-card">
               <h2>1. Acceptance of Terms</h2>
               <p>
-                By accessing or using FB Video Downloaders, you agree to these Terms and all applicable laws. If you do not
+                By accessing or using FB Video Guides, you agree to these Terms and all applicable laws. If you do not
                 agree, do not use this website.
               </p>
 
               <h3 className="mt-4">2. Service Description</h3>
               <p>
-                FB Video Downloaders is an informational, browser-based tool for publicly accessible social video links. We are
-                not affiliated with Facebook or Meta.
+                FB Video Guides is an informational website that publishes guides and articles for Facebook video creators.
+                We do not provide tools for downloading third-party content. We are not affiliated with Facebook or Meta.
+                Our content is general information and is not legal advice.
               </p>
 
               <h3 className="mt-4">3. Acceptable Use</h3>
               <p>You agree to use this website lawfully and responsibly. You must not:</p>
               <ul>
                 <li>Use this site to violate copyright, privacy, or other rights</li>
-                <li>Attempt to access private, restricted, or unauthorized content</li>
+                <li>Attempt to access private, restricted, or unauthorized areas of this website</li>
                 <li>Bypass security, scrape aggressively, or disrupt the service</li>
                 <li>Upload malware, abusive content, or malicious code</li>
                 <li>Use automated abuse methods that harm site performance</li>
@@ -50,8 +51,8 @@ function TermsConditions() {
 
               <h4 className="mt-3">3.1 Third-Party Platform Rules</h4>
               <p>
-                You are responsible for complying with the terms and policies of any third-party platform related to
-                links you submit.
+                When you follow a guide on a third-party platform such as Facebook, you are responsible for complying with
+                that platform&apos;s terms and policies.
               </p>
 
               <h3 className="mt-4">4. Intellectual Property</h3>
@@ -74,7 +75,7 @@ function TermsConditions() {
 
               <h3 className="mt-4">7. Limitation of Liability</h3>
               <p>
-                To the maximum extent permitted by law, FB Video Downloaders is not liable for indirect, incidental, special, or
+                To the maximum extent permitted by law, FB Video Guides is not liable for indirect, incidental, special, or
                 consequential damages related to use of this site.
               </p>
 

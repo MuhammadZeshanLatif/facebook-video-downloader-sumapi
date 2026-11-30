@@ -241,7 +241,7 @@ function BlogPostFacebookCopyrightRules() {
                   <h2 id="rules-for-videos-reels-and-music">Rules for Videos, Reels, and Music</h2>
                   <h3>Videos</h3>
                   <p>
-                    First, uploading your own video is safe. On the other hand, reposting downloaded content is risky. Even if you edit it, it may still be removed.
+                    First, uploading your own video is safe. On the other hand, downloading and reposting someone else’s video is risky. Even if you edit it, it may still be removed.
                   </p>
                   <h3>Reels</h3>
                   <p>Next, reels follow similar rules. Using sounds from Facebook is safer. However, uploading someone else’s reel can lead to issues.</p>

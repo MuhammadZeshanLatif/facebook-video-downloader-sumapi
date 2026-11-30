@@ -8,8 +8,8 @@ function Disclaimer() {
   return (
     <>
       <SEO
-        title="Disclaimer - FB Video Downloaders"
-        description="Read the FB Video Downloaders disclaimer, including third-party trademark notice, content responsibility, and limitation of liability."
+        title="Disclaimer - FB Video Guides"
+        description="Read the FB Video Guides disclaimer, including third-party trademark notice, content responsibility, and limitation of liability."
         keywords="fb video downloaders disclaimer, legal disclaimer, trademark notice, limitation of liability"
         ogUrl="https://fbvideodownloaders.com/disclaimer"
         jsonLd={buildDisclaimerJsonLd()}
@@ -26,14 +26,14 @@ function Disclaimer() {
               <div className="fb-tool-card">
                 <h2>1. General Information</h2>
                 <p>
-                  The content on FB Video Downloaders is provided for general informational purposes only. While we try to keep
+                  The content on FB Video Guides is provided for general informational purposes only. While we try to keep
                   information accurate and up to date, we make no warranties about completeness, reliability, or
                   accuracy.
                 </p>
 
                 <h3 className="mt-4">2. No Affiliation</h3>
                 <p>
-                  FB Video Downloaders is an independent website and is not affiliated with, endorsed by, or sponsored by
+                  FB Video Guides is an independent website and is not affiliated with, endorsed by, or sponsored by
                   Facebook or Meta. All third-party names, logos, and trademarks are property of their respective
                   owners.
                 </p>
@@ -46,8 +46,14 @@ function Disclaimer() {
 
                 <h3 className="mt-4">4. Copyright and Fair Use</h3>
                 <p>
-                  We do not grant rights to third-party content. Users should only download or reuse content when they
-                  have permission or legal authorization to do so.
+                  We do not grant rights to third-party content. Readers should only save, edit or reuse content that they own or have permission or
+                  legal authorization to use.
+                </p>
+
+                <h3 className="mt-4">Not Legal Advice</h3>
+                <p>
+                  Our articles about copyright, licensing and platform rules are general information. They are not legal
+                  advice. For a decision about a specific video or business use, consult a qualified lawyer.
                 </p>
 
                 <h3 className="mt-4">5. External Links</h3>
@@ -58,7 +64,7 @@ function Disclaimer() {
 
                 <h3 className="mt-4">6. Limitation of Liability</h3>
                 <p>
-                  To the fullest extent permitted by law, FB Video Downloaders will not be liable for any losses or damages
+                  To the fullest extent permitted by law, FB Video Guides will not be liable for any losses or damages
                   arising from use of this website, including direct or indirect damages.
                 </p>
 

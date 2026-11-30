@@ -9,6 +9,18 @@ Options -Indexes
 
   # Keep directory routes on the same slashless URLs used by canonical tags and sitemap.
   RewriteBase /
+
+  # Old downloader pages were removed (site is now a guides site). Send them to the closest guide.
+  RewriteRule ^es(/.*)?$ / [R=301,L]
+  RewriteRule ^blog/top-10-tips-facebook-video-downloading/?$ /user-guide [R=301,L]
+  RewriteRule ^blog/troubleshooting-common-download-issues-step-by-step-guide/?$ /user-guide [R=301,L]
+  RewriteRule ^blog/facebook-video-downloader-privacy-and-security-safe-or-risky/?$ /blog/is-it-legal-to-download-facebook-videos-complete-guide [R=301,L]
+  RewriteRule ^blog/facebook-video-downloader-mobile-vs-desktop-which-is-better/?$ /user-guide [R=301,L]
+  RewriteRule ^blog/why-some-videos-download-slower-than-others/?$ /blog/understanding-facebook-video-formats-and-quality [R=301,L]
+  RewriteRule ^blog/facebook-reels-complete-download-guide-hd-mobile-desktop/?$ /blog/how-to-convert-facebook-videos-into-reels-or-shorts-easy-guide [R=301,L]
+  RewriteRule ^blog/how-to-download-facebook-videos-in-hd-quality-complete-guide/?$ /user-guide [R=301,L]
+  RewriteRule ^blog/best-practices-for-saving-facebook-videos/?$ /user-guide [R=301,L]
+
   RewriteRule ^(.+)/$ /$1 [R=301,L,NE]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} -d

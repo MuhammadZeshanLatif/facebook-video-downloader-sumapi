@@ -41,7 +41,7 @@ function BlogPostReuseFacebookVideos() {
         type="article"
         articlePublishedTime={`${PUBLISHED}T08:00:00+00:00`}
         articleModifiedTime={`${PUBLISHED}T08:00:00+00:00`}
-        articleAuthor="FB Video Downloaders"
+        articleAuthor="FB Video Guides"
         jsonLd={buildBlogArticleJsonLd({
           idPrefix: 'reusefbvideos',
           postUrl: POST_URL,
@@ -172,7 +172,11 @@ function BlogPostReuseFacebookVideos() {
                     Step-by-Step: How to Reuse Facebook Videos for Content Creation
                   </h2>
                   <h3>Step 1: Download your Facebook video</h3>
-                  <p>First, save your video using a Facebook video downloader.</p>
+                  <p>
+                    First, save a copy of a video you uploaded. Facebook lets you download it from the post menu, or
+                    you can get all your videos through Settings &gt; Your information &gt; Download your information. Our{' '}
+                    <Link to="/user-guide">guide to downloading your own Facebook videos</Link> walks through both methods.
+                  </p>
                   <h3>Step 2: Trim useful parts</h3>
                   <p>Next, find the most engaging moments and cut them into short clips.</p>
                   <h3>Step 3: Add captions</h3>
@@ -230,7 +234,7 @@ function BlogPostReuseFacebookVideos() {
                   <h2 id="best-tools-to-reuse-facebook-videos">Best Tools to Reuse Facebook Videos</h2>
                   <p>You do not need complex tools. Start simple.</p>
                   <ul>
-                    <li>Download tools: Facebook video downloader</li>
+                    <li>Download options: Facebook&apos;s own Download video option and Download your information</li>
                     <li>Editing tools: CapCut, Canva</li>
                     <li>Caption tools: auto caption apps, built-in editors</li>
                   </ul>

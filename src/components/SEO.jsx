@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const SITE_NAME   = 'FB Video Downloaders';
+const SITE_NAME   = 'FB Video Guides';
 const DOMAIN      = 'https://fbvideodownloaders.com';
 // Use current origin so the image URL always matches the deployed domain
 const ORIGIN      = typeof window !== 'undefined' ? window.location.origin : DOMAIN;
@@ -11,9 +11,9 @@ const IS_LOCALHOST =
 const CANONICAL_BASE = IS_LOCALHOST ? ORIGIN : DOMAIN;
 const DEFAULT_IMG = `${DOMAIN}/images/og-image.png`;
 const DEFAULT_TITLE =
-  'Free, Fast and Online Facebook Video Downloader | FB Video Downloaders';
+  'FB Video Guides | Editing, Reels and Copyright Help for Facebook Creators';
 const DEFAULT_DESC =
-  'Download Facebook HD videos, FB Reels, Private and Public Clips. Fb video downloader helps users download Facebook videos, reels, and public clips directly from their google browser.';
+  'Practical guides for Facebook video creators: save your own videos with official Facebook tools, edit clips, make Reels and Shorts, and understand copyright.';
 
 const SEO = ({
   title,
@@ -44,13 +44,11 @@ const SEO = ({
   const canonical     = `${CANONICAL_BASE}${normalizedPath}`;
   const resolvedUrl   = ogUrl || canonical;
   const resolvedOgImageAlt = ogImageAlt || `${SITE_NAME} - ${resolvedTitle}`;
-  const isEnglishHome = location.pathname === '/';
-  const isSpanishHome = normalizedPath === '/es/descargar-video-de-facebook';
 
   useEffect(() => {
     // ── Title ──────────────────────────────────────────────
     document.title = resolvedTitle;
-    document.documentElement.lang = isSpanishHome ? 'es' : 'en';
+    document.documentElement.lang = 'en';
 
     // ── Helper: upsert a <meta> tag ────────────────────────
     const setMeta = (attr, value, content) => {
@@ -118,26 +116,7 @@ const SEO = ({
     }
     link.setAttribute('href', canonical);
 
-    // ── Hreflang alternates for EN/ES home routes ───────────
-    const removeHreflangLinks = () => {
-      document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
-    };
-    removeHreflangLinks();
-    if (isEnglishHome || isSpanishHome) {
-      const alternates = [
-        { hreflang: 'en', href: `${CANONICAL_BASE}/` },
-        { hreflang: 'es', href: `${CANONICAL_BASE}/es/descargar-video-de-facebook` },
-        { hreflang: 'x-default', href: `${CANONICAL_BASE}/` },
-      ];
-      alternates.forEach(({ hreflang, href }) => {
-        const alt = document.createElement('link');
-        alt.setAttribute('rel', 'alternate');
-        alt.setAttribute('hreflang', hreflang);
-        alt.setAttribute('href', href);
-        alt.setAttribute('data-seo-hreflang', 'true');
-        document.head.appendChild(alt);
-      });
-    }
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
 
   }, [
     resolvedTitle,
@@ -153,8 +132,6 @@ const SEO = ({
     articleModifiedTime,
     articleAuthor,
     ogLocale,
-    isEnglishHome,
-    isSpanishHome,
   ]);
 
   const jsonLdKey =

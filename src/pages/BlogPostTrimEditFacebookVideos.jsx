@@ -47,7 +47,7 @@ export default function BlogPostTrimEditFacebookVideos() {
         type="article"
         articlePublishedTime={`${PUBLISHED}T08:00:00+00:00`}
         articleModifiedTime={`${PUBLISHED}T08:00:00+00:00`}
-        articleAuthor="FB Video Downloaders"
+        articleAuthor="FB Video Guides"
         jsonLd={buildBlogArticleJsonLd({
           idPrefix: 'trim-edit-fb-videos',
           postUrl: POST_URL,
@@ -140,14 +140,13 @@ export default function BlogPostTrimEditFacebookVideos() {
 
                 <div className="blog-article-body" itemProp="articleBody">
                   <p>
-                    Saving Facebook videos for offline viewing is common today. However, many users face problems after the
-                    download is complete. Some clips are too long, while others do not fit Instagram Reels or TikTok correctly.
+                    Downloading your own Facebook videos to reuse them is common today. However, many creators face problems
+                    after the download is complete. Some clips are too long, while others do not fit Instagram Reels or TikTok correctly.
                     In many cases, editing apps lower the video quality or add watermarks during export. Because of this,
                     beginners often struggle to find a quick and simple editing method.
                   </p>
                   <p>
-                    While testing different editing workflows for{' '}
-                    <Link to="/">FB Video Downloaders</Link>, we noticed that users wanted easy tools that worked smoothly on
+                    While helping creators edit and repurpose their Facebook videos at FB Video Guides, we noticed that they wanted easy tools that worked smoothly on
                     Android phones, iPhones, tablets, and desktop browsers. Browser-based editors were useful for fast trimming,
                     whereas mobile apps worked better for short-form clips and Facebook Reels. This guide explains how to trim
                     and edit Facebook videos after download without making the process confusing.
@@ -155,8 +154,9 @@ export default function BlogPostTrimEditFacebookVideos() {
 
                   <h2 id="what-you-need-before-editing">What You Need Before Editing a Facebook Video</h2>
                   <p>
-                    Before starting, make sure the downloaded Facebook video is saved on your device. Most public Facebook videos
-                    are downloaded in MP4 format, which works well with almost every editing tool.
+                    Before starting, make sure the Facebook video is saved on your device. This should be a video you uploaded
+                    yourself or one the creator gave you permission to use. Facebook delivers these files in MP4 format, which
+                    works well with almost every editing tool.
                   </p>
                   <p>In addition, it helps to have:</p>
                   <ul>
@@ -166,8 +166,8 @@ export default function BlogPostTrimEditFacebookVideos() {
                   </ul>
                   <p>As a result, the editing process becomes smoother and faster.</p>
                   <p>
-                    Need the file first? Use our{' '}
-                    <Link to="/#downloader">Facebook video downloader</Link> to save a public clip, then open it in your editor.
+                    Need the file first? Download your own video using Facebook's official options (see our{' '}
+                    <Link to="/user-guide">guide to downloading your own Facebook videos</Link>), then open it in your editor.
                   </p>
 
                   <h2 id="difference-between-trimming-cutting-cropping">Difference Between Trimming, Cutting, and Cropping</h2>
@@ -208,7 +208,7 @@ export default function BlogPostTrimEditFacebookVideos() {
                     much easier.
                   </p>
                   <ol>
-                    <li>Download the public Facebook video</li>
+                    <li>Download your own Facebook video (see our <Link to="/user-guide">guide</Link>)</li>
                     <li>Open the file inside an editor</li>
                     <li>Trim unwanted sections</li>
                     <li>Crop or resize the frame</li>
@@ -249,7 +249,7 @@ export default function BlogPostTrimEditFacebookVideos() {
                   <h2 id="edit-on-android">How to Edit Facebook Videos on Android</h2>
                   <p>
                     Android users often prefer mobile editing because it is fast and convenient. Apps like CapCut, VN Video Editor,
-                    and InShot work well for trimming and resizing public Facebook videos.
+                    and InShot work well for trimming and resizing your Facebook videos.
                   </p>
                   <p>To begin:</p>
                   <ol>
@@ -336,7 +336,7 @@ export default function BlogPostTrimEditFacebookVideos() {
 
                   <h2 id="resize-for-reposting">How to Resize Facebook Videos for Reposting</h2>
                   <p>
-                    Many downloaded Facebook videos are reposted on platforms like TikTok, Instagram Reels, and YouTube Shorts.
+                    Many creators repost their own Facebook videos on platforms like TikTok, Instagram Reels, and YouTube Shorts.
                     However, every platform uses different dimensions.
                   </p>
                   <div className="table-responsive">
@@ -404,14 +404,14 @@ export default function BlogPostTrimEditFacebookVideos() {
 
                   <h2 id="edit-responsibly">Edit Facebook Videos Responsibly</h2>
                   <p>
-                    Downloaded Facebook videos should always be used responsibly. Public clips are easier to edit and share, but
-                    reposting copyrighted content without permission may create legal issues.
+                    Downloaded Facebook videos should always be used responsibly. Your own uploads are safe to edit and share,
+                    but reposting someone else's content without permission may create legal issues.
                   </p>
                   <p>
-                    At FB Video Downloaders, we recommend using public Facebook videos for personal, educational, and
-                    rights-respecting purposes only. Read our{' '}
+                    At FB Video Guides, we recommend editing only your own Facebook videos or clips the creator has clearly
+                    allowed you to use. Read our{' '}
                     <Link to="/blog/is-it-legal-to-download-facebook-videos-complete-guide">
-                      guide on legal Facebook video downloads
+                      guide on downloading Facebook videos legally
                     </Link>{' '}
                     for more context.
                   </p>
@@ -424,7 +424,7 @@ export default function BlogPostTrimEditFacebookVideos() {
                     across mobile devices and desktop browsers.
                   </p>
                   <p>
-                    During testing for FB Video Downloaders, browser-based tools worked well for quick edits, while mobile apps
+                    While working with creators at FB Video Guides, browser-based tools worked well for quick edits, while mobile apps
                     handled short-form Facebook Reels more efficiently. The methods shared in this guide are based on practical
                     testing, beginner workflows, and common editing problems users face every day.
                   </p>

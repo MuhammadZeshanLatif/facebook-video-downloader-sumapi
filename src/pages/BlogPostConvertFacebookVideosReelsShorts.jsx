@@ -22,7 +22,7 @@ const toc = [
   { id: 'method-1-manual', label: 'Method 1 - Manual Way' },
   { id: 'method-2-free-apps', label: 'Method 2 - Free Editing Apps' },
   { id: 'method-3-ai-tools', label: 'Method 3 - AI Tools' },
-  { id: 'download-first', label: 'How to Download First' },
+  { id: 'download-first', label: 'How to Download Your Video First' },
   { id: 'convert-to-youtube-shorts', label: 'Convert to YouTube Shorts' },
   { id: 'pick-best-clip', label: 'How to Pick the Best Clip' },
   { id: 'multiple-clips', label: 'Turn One Video into Multiple Clips' },
@@ -49,7 +49,7 @@ export default function BlogPostConvertFacebookVideosReelsShorts() {
         type="article"
         articlePublishedTime={`${PUBLISHED}T08:00:00+00:00`}
         articleModifiedTime={`${PUBLISHED}T08:00:00+00:00`}
-        articleAuthor="FB Video Downloaders"
+        articleAuthor="FB Video Guides"
         jsonLd={buildBlogArticleJsonLd({
           idPrefix: 'convert-facebook-reels-shorts',
           postUrl: POST_URL,
@@ -178,7 +178,7 @@ export default function BlogPostConvertFacebookVideosReelsShorts() {
                   <p>This method is simple and works well for beginners.</p>
                   <p>Steps:</p>
                   <ol>
-                    <li>First, download your Facebook video using a trusted tool</li>
+                    <li>First, download your own Facebook video (see our <Link to="/user-guide">guide</Link>)</li>
                     <li>Next, open the video on your phone or computer</li>
                     <li>Then, choose the most interesting part</li>
                     <li>After that, trim it to 15-30 seconds</li>
@@ -219,15 +219,19 @@ export default function BlogPostConvertFacebookVideosReelsShorts() {
                   </ul>
                   <p>Because of this, you save time and effort. This method is useful for regular creators.</p>
 
-                  <h2 id="download-first">How to Download Facebook Videos First</h2>
-                  <p>Before editing, you need the video file.</p>
+                  <h2 id="download-first">How to Download Your Facebook Videos First</h2>
+                  <p>Before editing, you need the video file. Facebook lets you download videos you uploaded yourself.</p>
                   <p>To do this:</p>
                   <ul>
-                    <li>Copy the video link</li>
-                    <li>Use a trusted downloader</li>
-                    <li>Save it to your device</li>
+                    <li>Open your own video post on Facebook</li>
+                    <li>Tap the three-dot menu and choose Download video</li>
+                    <li>For all your videos at once, go to Settings &gt; Your information &gt; Download your information</li>
                   </ul>
-                  <p>Once downloaded, you can edit and convert it easily. Without this step, editing is not possible.</p>
+                  <p>
+                    Our <Link to="/user-guide">guide to downloading your own Facebook videos</Link> explains each official
+                    method step by step. If the clip belongs to someone else, ask the creator for permission and the original
+                    file first. Once you have the file, you can edit and convert it easily.
+                  </p>
 
                   <h2 id="convert-to-youtube-shorts">How to Convert Facebook Videos into YouTube Shorts</h2>
                   <p>Follow these simple steps:</p>
@@ -318,7 +322,7 @@ export default function BlogPostConvertFacebookVideosReelsShorts() {
                     <dt>Why do short videos perform better?</dt>
                     <dd>They keep viewers watching longer.</dd>
                     <dt>Do I need to download videos first?</dt>
-                    <dd>Yes, editing requires the file.</dd>
+                    <dd>Yes, editing requires the file. Use your own uploads or clips you have permission to use.</dd>
                   </dl>
 
                   <h2 id="final-thoughts">Final Thoughts</h2>
@@ -327,7 +331,7 @@ export default function BlogPostConvertFacebookVideosReelsShorts() {
                     need new content every time. Instead, you can reuse what you already have.
                   </p>
                   <p>
-                    On our site, we test these methods regularly. Based on that, the best approach is simple. Keep your clips
+                    At FB Video Guides, we test these methods regularly. Based on that, the best approach is simple. Keep your clips
                     short, focus on strong moments, and stay consistent. Over time, this will improve your reach and engagement.
                   </p>
                 </div>

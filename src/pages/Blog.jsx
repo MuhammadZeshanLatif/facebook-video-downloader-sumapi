@@ -17,6 +17,7 @@ const CATEGORY_ICONS = {
   Comparison: 'fa-exchange-alt',
   Support:    'fa-life-ring',
   Security:   'fa-shield-alt',
+  'Content Strategy': 'fa-bullhorn',
 };
 
 function Blog() {
@@ -59,9 +60,9 @@ function Blog() {
   return (
     <>
       <SEO
-        title="Facebook Video Downloader Blog | Tips, Guides & Tutorials"
-        description="Read helpful guides, tips, and tutorials about downloading Facebook videos online safely and easily."
-        keywords="facebook video downloader blog, download facebook video guide, facebook reels tips, fb video download tutorial, how to download facebook videos, facebook video tips"
+        title="Facebook Video Guides for Creators | FB Video Guides Blog"
+        description="Guides on editing Facebook videos, turning them into Reels and Shorts, choosing formats, and understanding copyright rules."
+        keywords="facebook video guides, edit facebook videos, facebook reels guide, facebook video copyright, facebook video formats"
         ogUrl="https://fbvideodownloaders.com/blog"
         jsonLd={buildBlogIndexJsonLd()}
       />
@@ -72,12 +73,12 @@ function Blog() {
           {/* Page Header */}
           <div className="th-blog-hero">
             <h1 className="th-blog-hero-title">
-              Facebook Video Downloader{' '}
-              <span className="th-gradient-text">Blog</span>
+              Facebook Video{' '}
+              <span className="th-gradient-text">Guides</span>
             </h1>
             <p className="th-blog-hero-desc">
-              Step-by-step guides, tips, and tutorials for downloading Facebook videos and Reels safely and easily.
-              New to the tool? <Link to="/user-guide" style={{ color: 'var(--th-primary)', fontWeight: 600 }}>Read the User Guide</Link> or <Link to="/" style={{ color: 'var(--th-primary)', fontWeight: 600 }}>go to the downloader</Link>.
+              Step-by-step guides for creators: editing, Reels and Shorts, formats, repurposing and copyright.
+              Need a copy of your own upload first? <Link to="/user-guide" style={{ color: 'var(--th-primary)', fontWeight: 600 }}>Read how to download your own Facebook videos</Link>.
             </p>
           </div>
 

@@ -25,18 +25,18 @@ function ContactPage() {
   return (
     <>
       <SEO
-        title="Contact FB Video Downloaders | Support & Questions"
-        description="Contact FB Video Downloaders for support, questions, feedback, or issues related to our free Facebook video downloader tool."
-        keywords="contact facebook video downloader, fb video downloaders support, facebook downloader help, fb video downloader contact, support"
+        title="Contact FB Video Guides | Questions, Corrections and Ideas"
+        description="Contact FB Video Guides with questions about our guides, corrections, topic ideas or copyright concerns."
+        keywords="contact fb video guides, facebook video guide help, contact"
         ogUrl="https://fbvideodownloaders.com/contact"
         jsonLd={buildContactJsonLd()}
       />
       <div className="th-section" style={{ paddingTop: '120px' }}>
       <div className="th-container">
         <div className="th-section-header">
-          <h1 className="th-section-title">Contact FB Video Downloaders</h1>
+          <h1 className="th-section-title">Contact FB Video Guides</h1>
           <p className="th-section-desc">
-            Have a question, feedback, or need help with our free Facebook video downloader? Send us a message and we will get back to you as soon as possible.
+            Have a question about one of our guides, spotted something out of date, or want us to cover a new topic? Send us a message and we will get back to you.
           </p>
         </div>
 
@@ -160,7 +160,7 @@ function ContactPage() {
                     <div className="text-center p-3" style={{ background: 'var(--th-bg-alt)', borderRadius: '12px' }}>
                       <i className="fas fa-circle-question mb-2" style={{ fontSize: '1.5rem', color: 'var(--th-primary)' }}></i>
                       <h3 style={{ fontSize: '1rem' }}>We Help With</h3>
-                      <p className="small text-muted mb-0">Tool issues, download errors, general questions</p>
+                      <p className="small text-muted mb-0">Guide questions, corrections, copyright concerns</p>
                     </div>
                   </div>
                 </div>
@@ -171,23 +171,22 @@ function ContactPage() {
             <div className="fb-content-card mt-4">
               <h2 style={{ fontSize: '1.1rem', marginBottom: '0.75rem' }}>
                 <i className="fas fa-life-ring me-2" style={{ color: 'var(--th-primary)' }}></i>
-                Before You Write — Quick Help
+                Before You Write: Quick Help
               </h2>
               <p style={{ fontSize: '0.95rem', marginBottom: '0.5rem' }}>
                 Many common questions are already answered in our resources:
               </p>
               <ul style={{ fontSize: '0.95rem', marginBottom: '0' }}>
-                <li><Link to="/user-guide">User Guide</Link> — step-by-step instructions for downloading Facebook videos</li>
-                <li><Link to="/blog">Blog</Link> — troubleshooting guides, tips, and how-to articles</li>
-                <li><Link to="/">Downloader Tool</Link> — paste your Facebook link and download directly</li>
+                <li><Link to="/user-guide">Download your own Facebook videos</Link>: the official methods, step by step</li>
+                <li><Link to="/blog">All guides</Link>: editing, Reels and Shorts, formats and copyright</li>
               </ul>
             </div>
 
             {/* Disclaimer */}
             <div className="mt-4 p-3" style={{ background: 'var(--th-bg-alt)', borderRadius: '10px', fontSize: '0.85rem', color: 'var(--th-muted)' }}>
               <strong>Disclaimer:</strong> This website is not affiliated with Facebook or Meta Platforms.
-              Facebook is a trademark of Meta Platforms, Inc. FB Video Downloaders is an independent tool
-              for saving publicly accessible Facebook videos for personal use.
+              Facebook is a trademark of Meta Platforms, Inc. FB Video Guides is an independent
+              website that publishes guides for Facebook video creators.
             </div>
           </div>
         </div>

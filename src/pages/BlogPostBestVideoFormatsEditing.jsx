@@ -51,7 +51,7 @@ export default function BlogPostBestVideoFormatsEditing() {
         type="article"
         articlePublishedTime={`${PUBLISHED}T08:00:00+00:00`}
         articleModifiedTime={`${PUBLISHED}T08:00:00+00:00`}
-        articleAuthor="FB Video Downloaders"
+        articleAuthor="FB Video Guides"
         jsonLd={buildBlogArticleJsonLd({
           idPrefix: 'best-video-formats-editing-fb',
           postUrl: POST_URL,
@@ -164,7 +164,9 @@ export default function BlogPostBestVideoFormatsEditing() {
                   <p>
                     To begin with, Facebook compresses videos to save space and load faster. Because of that, downloaded
                     files already have reduced detail and lower bitrate. In other words, the file you edit is not the
-                    original version.
+                    original version. If you still have the original recording of your own video, edit that instead; if
+                    not, download your copy from Facebook using the official options in our{' '}
+                    <Link to="/user-guide">guide to downloading your own Facebook videos</Link>.
                   </p>
                   <p>
                     At the same time, editing software encodes the video again during export. Consequently, this second
@@ -283,7 +285,7 @@ export default function BlogPostBestVideoFormatsEditing() {
                   <h2 id="best-workflow-to-follow">Best Workflow to Follow</h2>
                   <p>Now let’s break down the correct process.</p>
                   <ol>
-                    <li>Download the Facebook video</li>
+                    <li>Download your own Facebook video (see our <Link to="/user-guide">guide</Link>)</li>
                     <li>Check the format</li>
                     <li>Convert only if needed</li>
                     <li>Edit the video</li>

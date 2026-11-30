@@ -1,6 +1,6 @@
 import { BLOG_POSTS, SITE_ORIGIN } from './blogPostsList';
 
-const SITE_NAME = 'FB Video Downloaders';
+export const SITE_NAME = 'FB Video Guides';
 
 function ctx(node) {
   return { '@context': 'https://schema.org', ...node };
@@ -13,9 +13,9 @@ function orgPublisher() {
     url: `${SITE_ORIGIN}/`,
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE_ORIGIN}/images/logo.webp`,
-      width: 200,
-      height: 48,
+      url: `${SITE_ORIGIN}/images/logo-guides.svg`,
+      width: 400,
+      height: 96,
     },
   };
 }
@@ -23,8 +23,8 @@ function orgPublisher() {
 function webSitePartOf() {
   return {
     '@type': 'WebSite',
-    name: `${SITE_NAME} - Facebook Video Downloader`,
-    alternateName: 'Facebook Video Downloader',
+    name: SITE_NAME,
+    alternateName: 'Facebook Video Guides for Creators',
     url: `${SITE_ORIGIN}/`,
   };
 }
@@ -41,18 +41,78 @@ function breadcrumbTrail(items) {
   });
 }
 
-/** Home only: WebPage + homepage FAQs (SoftwareApplication is static in index.html) */
+function simplePage(type, path, name, description, crumb) {
+  const url = `${SITE_ORIGIN}${path}`;
+  return [
+    {
+      id: `${crumb.toLowerCase().replace(/[^a-z]+/g, '-')}-page`,
+      data: ctx({
+        '@type': type,
+        '@id': `${url}#webpage`,
+        url,
+        name,
+        description,
+        isPartOf: webSitePartOf(),
+        publisher: orgPublisher(),
+        inLanguage: 'en-US',
+      }),
+    },
+    {
+      id: `${crumb.toLowerCase().replace(/[^a-z]+/g, '-')}-breadcrumb`,
+      data: breadcrumbTrail([
+        { name: 'Home', url: `${SITE_ORIGIN}/` },
+        { name: crumb, url },
+      ]),
+    },
+  ];
+}
+
+export const HOME_TITLE = 'FB Video Guides | Editing, Reels and Copyright Help for Facebook Creators';
+export const HOME_DESC =
+  'Practical guides for Facebook video creators: save your own videos with official Facebook tools, edit and trim clips, turn videos into Reels and Shorts, and understand copyright.';
+
+export const HOME_FAQS = [
+  {
+    q: 'What is FB Video Guides?',
+    a: 'FB Video Guides is an independent website with free, practical guides for people who create and share videos on Facebook. We cover saving your own videos, editing, formats, repurposing and copyright.',
+  },
+  {
+    q: 'Do you offer a tool to download other people\'s Facebook videos?',
+    a: 'No. We do not run a downloader. Our guides show the official ways Facebook lets you save your own videos, and we explain how to ask a creator for permission before you reuse their work.',
+  },
+  {
+    q: 'How do I save a video I uploaded to Facebook?',
+    a: 'Open your video, tap the three-dot menu and choose Download video. To get all of your videos at once, use Download your information in the Accounts Center. Our step-by-step guide covers both methods.',
+  },
+  {
+    q: 'Can I reuse my Facebook videos on YouTube or Instagram?',
+    a: 'Yes, if you own the video and everything in it, including the music. If the video contains someone else\'s footage or licensed music, check the rights first. Our copyright guides explain what to look for.',
+  },
+  {
+    q: 'Are you affiliated with Facebook or Meta?',
+    a: 'No. FB Video Guides is independent and is not endorsed by or connected to Facebook or Meta Platforms, Inc. Facebook is a trademark of Meta.',
+  },
+  {
+    q: 'How often do you publish new guides?',
+    a: 'We add and update guides regularly, especially when Facebook changes its menus, export options or video rules.',
+  },
+];
+
+/** Home: WebSite + WebPage + FAQ */
 export function buildHomeJsonLd() {
   return [
+    {
+      id: 'home-website',
+      data: ctx({ ...webSitePartOf(), publisher: orgPublisher(), inLanguage: 'en-US' }),
+    },
     {
       id: 'home-webpage',
       data: ctx({
         '@type': 'WebPage',
         '@id': `${SITE_ORIGIN}/#webpage`,
         url: `${SITE_ORIGIN}/`,
-        name: 'Free, Fast and Online Facebook Video Downloader | FB Video Downloaders',
-        description:
-          'Download Facebook HD videos, FB Reels, Private and Public Clips. Fb video downloader helps users download Facebook videos, reels, and public clips directly from their google browser.',
+        name: HOME_TITLE,
+        description: HOME_DESC,
         isPartOf: webSitePartOf(),
         publisher: orgPublisher(),
         inLanguage: 'en-US',
@@ -62,325 +122,95 @@ export function buildHomeJsonLd() {
       id: 'home-faq',
       data: ctx({
         '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Is FB Video Downloader free to use?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Fb video downloader is a free online tool that allows users to download Facebook videos without registration or subscription.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I download Facebook reels with this tool?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. This tool supports downloading public Facebook reels. Simply copy the reel link and paste it into the downloader.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Do I need to install any software?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'No. The tool works directly in your browser, so there is no need to install apps or browser extensions.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I download Facebook videos on my phone?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. It works on Android phones and iPhones as long as you use a web browser.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Why is my Facebook video not downloading?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'This usually happens when the video is private, the link is incomplete, or the post has restricted access. Make sure you copy the full public video link.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I download someone else\'s Facebook video?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes, but only if it is set to public, and you should never use the content for commercial purposes.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Where are downloaded videos saved?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Downloaded videos are stored in your device\'s download folder or the location selected by your browser.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Does the downloader store my videos?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'No. This tool does not keep copies of videos. The files are downloaded directly to your device.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I download private Facebook videos?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The tool only works with publicly accessible videos. Private or restricted posts cannot be processed.',
-            },
-          },
-        ],
-      }),
-    },
-  ];
-}
-
-export function buildHomeEsJsonLd() {
-  const pageUrl = `${SITE_ORIGIN}/es/descargar-video-de-facebook`;
-  return [
-    {
-      id: 'home-es-webpage',
-      data: ctx({
-        '@type': 'WebPage',
-        '@id': `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: 'Descargar video de Facebook en espanol',
-        description:
-          'Guia en espanol para descargar video de Facebook y Reels publicos con un flujo simple en navegador.',
-        isPartOf: webSitePartOf(),
-        publisher: orgPublisher(),
-        inLanguage: 'es',
-      }),
-    },
-    {
-      id: 'home-es-faq',
-      data: ctx({
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Como funciona para descargar video de Facebook?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Copia la URL publica del video, pegala en el formulario, selecciona calidad y guarda el archivo en tu dispositivo.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Funciona en Android, iPhone y PC?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Si, funciona en navegadores modernos de movil y escritorio, sin instalar aplicacion.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Se pueden bajar videos privados?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'No, solo se admiten enlaces publicos de Facebook.',
-            },
-          },
-        ],
+        mainEntity: HOME_FAQS.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
       }),
     },
   ];
 }
 
 export function buildAboutJsonLd() {
-  const url = `${SITE_ORIGIN}/about`;
-  return [
-    {
-      id: 'about-page',
-      data: ctx({
-        '@type': 'AboutPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: 'About FB Video Downloaders | Free Facebook Video Download Tool',
-        description:
-          'Learn about FB Video Downloaders, a free online tool that helps users save publicly available Facebook videos easily and safely. No login or app required.',
-        isPartOf: webSitePartOf(),
-        publisher: orgPublisher(),
-        inLanguage: 'en-US',
-      }),
-    },
-    {
-      id: 'about-breadcrumb',
-      data: breadcrumbTrail([
-        { name: 'Home', url: `${SITE_ORIGIN}/` },
-        { name: 'About', url },
-      ]),
-    },
-  ];
+  return simplePage(
+    'AboutPage',
+    '/about',
+    'About FB Video Guides',
+    'Learn who writes FB Video Guides and why we publish free guides for Facebook video creators.',
+    'About'
+  );
 }
 
 export function buildContactJsonLd() {
-  const url = `${SITE_ORIGIN}/contact`;
-  return [
-    {
-      id: 'contact-page',
-      data: ctx({
-        '@type': 'ContactPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: 'Contact FB Video Downloaders | Support & Questions',
-        description:
-          'Contact FB Video Downloaders for support, questions, feedback, or issues related to our free Facebook video downloader tool.',
-        isPartOf: webSitePartOf(),
-        publisher: orgPublisher(),
-        inLanguage: 'en-US',
-      }),
-    },
-    {
-      id: 'contact-breadcrumb',
-      data: breadcrumbTrail([
-        { name: 'Home', url: `${SITE_ORIGIN}/` },
-        { name: 'Contact', url },
-      ]),
-    },
-  ];
+  return simplePage(
+    'ContactPage',
+    '/contact',
+    'Contact FB Video Guides',
+    'Contact FB Video Guides with questions, guide suggestions, corrections or copyright concerns.',
+    'Contact'
+  );
 }
 
 export function buildPrivacyJsonLd() {
-  const url = `${SITE_ORIGIN}/privacy-policy`;
-  return [
-    {
-      id: 'privacy-page',
-      data: ctx({
-        '@type': 'WebPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: 'Privacy Policy - FB Video Downloaders',
-        description:
-          "Read FB Video Downloaders' privacy policy to understand how we handle your data. We do not store your videos or require your Facebook login.",
-        isPartOf: webSitePartOf(),
-        publisher: orgPublisher(),
-        inLanguage: 'en-US',
-      }),
-    },
-    {
-      id: 'privacy-breadcrumb',
-      data: breadcrumbTrail([
-        { name: 'Home', url: `${SITE_ORIGIN}/` },
-        { name: 'Privacy Policy', url },
-      ]),
-    },
-  ];
+  return simplePage(
+    'WebPage',
+    '/privacy-policy',
+    'Privacy Policy - FB Video Guides',
+    'How FB Video Guides collects, uses and protects information, including cookies and advertising partners.',
+    'Privacy Policy'
+  );
 }
 
 export function buildTermsJsonLd() {
-  const url = `${SITE_ORIGIN}/terms-conditions`;
-  return [
-    {
-      id: 'terms-page',
-      data: ctx({
-        '@type': 'WebPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: 'Terms of Service - FB Video Downloaders',
-        description:
-          'Read the terms of service for FB Video Downloaders. Understand the rules and guidelines for using our free tool to download public Facebook videos and Reels responsibly.',
-        isPartOf: webSitePartOf(),
-        publisher: orgPublisher(),
-        inLanguage: 'en-US',
-      }),
-    },
-    {
-      id: 'terms-breadcrumb',
-      data: breadcrumbTrail([
-        { name: 'Home', url: `${SITE_ORIGIN}/` },
-        { name: 'Terms and Conditions', url },
-      ]),
-    },
-  ];
+  return simplePage(
+    'WebPage',
+    '/terms-conditions',
+    'Terms and Conditions - FB Video Guides',
+    'The terms that apply when you read and use the guides on FB Video Guides.',
+    'Terms and Conditions'
+  );
 }
 
 export function buildDisclaimerJsonLd() {
-  const url = `${SITE_ORIGIN}/disclaimer`;
-  return [
-    {
-      id: 'disclaimer-page',
-      data: ctx({
-        '@type': 'WebPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: 'Disclaimer - FB Video Downloaders',
-        description:
-          'Read the FB Video Downloaders disclaimer, including third-party trademark notice, content responsibility, and limitation of liability.',
-        isPartOf: webSitePartOf(),
-        publisher: orgPublisher(),
-        inLanguage: 'en-US',
-      }),
-    },
-    {
-      id: 'disclaimer-breadcrumb',
-      data: breadcrumbTrail([
-        { name: 'Home', url: `${SITE_ORIGIN}/` },
-        { name: 'Disclaimer', url },
-      ]),
-    },
-  ];
+  return simplePage(
+    'WebPage',
+    '/disclaimer',
+    'Disclaimer - FB Video Guides',
+    'FB Video Guides disclaimer: trademark notice, no legal advice, and limitation of liability.',
+    'Disclaimer'
+  );
 }
 
 const USER_GUIDE_URL = `${SITE_ORIGIN}/user-guide`;
+export const USER_GUIDE_TITLE = 'How to Download Your Own Facebook Videos (Official Methods)';
+export const USER_GUIDE_DESC =
+  'Save the videos you uploaded to Facebook using Facebook\'s own Download video option and the Download your information tool, on phone and desktop. No third-party apps needed.';
+
+export const USER_GUIDE_FAQS = [
+  {
+    q: 'Why don\'t I see the Download video option?',
+    a: 'Facebook only shows Download video on videos that you uploaded yourself, and not on every post type. Live videos may need some time after the broadcast ends. If the option is missing, use Download your information instead.',
+  },
+  {
+    q: 'Can I download videos posted by other people?',
+    a: 'Facebook does not offer a download option for other people\'s videos. You can tap Save to keep a video in your Saved list inside Facebook, or ask the creator to send you the original file and permission to use it.',
+  },
+  {
+    q: 'What quality will my downloaded video be?',
+    a: 'In Download your information you can choose Low, Medium or High media quality. Choose High to get the best version Facebook stored. Facebook compresses uploads, so it may be lower than the file you first uploaded.',
+  },
+  {
+    q: 'How long does Download your information take?',
+    a: 'Small exports can be ready in minutes. Large video libraries can take hours or longer. Facebook notifies you when the file is ready, and the download link is available for a few days.',
+  },
+  {
+    q: 'Is it safe to use third-party downloader websites?',
+    a: 'We do not recommend them. They are not connected to Meta, many show aggressive ads or ask for permissions they do not need, and using them on other people\'s videos can break Facebook\'s terms and copyright law.',
+  },
+];
 
 export function buildUserGuideJsonLd() {
-  const howToVideo = {
-    '@type': 'VideoObject',
-    name: 'How to download Facebook videos — FB Video Downloaders guide',
-    description: 'Step-by-step video tutorial for downloading public Facebook videos and Reels in HD using FB Video Downloaders.',
-    embedUrl: 'https://www.youtube.com/embed/MrANb2fytwU',
-    contentUrl: 'https://www.youtube.com/watch?v=MrANb2fytwU',
-    thumbnailUrl: 'https://i.ytimg.com/vi/MrANb2fytwU/hqdefault.jpg',
-    uploadDate: '2026-01-15T08:00:00+00:00',
-    publisher: orgPublisher(),
-  };
-
-  const faqEntities = [
-    {
-      q: 'How do I download a Facebook video online?',
-      a: 'Open the video, copy the link, paste it into the downloader, and choose the quality to save it.',
-    },
-    {
-      q: 'Can I download Facebook videos without an app?',
-      a: 'Yes, this FB video downloader user guide uses browser-based methods that do not require installation.',
-    },
-    {
-      q: 'Can I save Facebook Reels on my phone?',
-      a: 'Yes, if the Reel is public, you can copy the link and download it using this method.',
-    },
-    {
-      q: 'Why is my Facebook video not downloading?',
-      a: 'This usually happens if the video is private, the link is incomplete, or it was opened inside the app.',
-    },
-    {
-      q: 'What is the difference between HD and SD download?',
-      a: 'HD gives better quality, while SD saves faster and uses less storage.',
-    },
-    {
-      q: 'Does this work on iPhone and Android?',
-      a: 'Yes, this FB video downloader user guide works on both devices using a browser.',
-    },
-    {
-      q: 'Is it safe to use a Facebook video downloader?',
-      a: 'Yes, as long as you use a trusted tool that does not ask for login details.',
-    },
-    {
-      q: 'What links are supported in this user guide?',
-      a: 'This guide covers publicly accessible Facebook video and Reel links only.',
-    },
-  ].map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
-  }));
-
   return [
     {
       id: 'userguide-webpage',
@@ -388,9 +218,8 @@ export function buildUserGuideJsonLd() {
         '@type': 'WebPage',
         '@id': `${USER_GUIDE_URL}#webpage`,
         url: USER_GUIDE_URL,
-        name: 'How to Use Facebook Video Downloader | Step-by-Step Guide',
-        description:
-          'Learn how to use FB Video Downloaders to save Facebook videos online with a simple step-by-step guide for mobile and desktop users.',
+        name: USER_GUIDE_TITLE,
+        description: USER_GUIDE_DESC,
         isPartOf: webSitePartOf(),
         publisher: orgPublisher(),
         inLanguage: 'en-US',
@@ -400,47 +229,13 @@ export function buildUserGuideJsonLd() {
       id: 'userguide-howto',
       data: ctx({
         '@type': 'HowTo',
-        name: 'How to Download a Facebook Video — 5-Step Guide',
-        description:
-          'Copy a public Facebook video or Reel link, paste it into FB Video Downloaders, click the download button, pick HD or SD quality, and save the video to your device.',
+        name: 'How to download a video you uploaded to Facebook',
+        description: USER_GUIDE_DESC,
         totalTime: 'PT2M',
-        video: howToVideo,
         step: [
-          {
-            '@type': 'HowToStep',
-            position: 1,
-            name: 'Copy the Facebook Video Link',
-            text: 'Open the public Facebook video or Reel in your browser. Copy the URL from the address bar or tap Share → Copy Link inside the Facebook app.',
-            url: USER_GUIDE_URL,
-          },
-          {
-            '@type': 'HowToStep',
-            position: 2,
-            name: 'Paste the Link into the Downloader',
-            text: 'Go to FB Video Downloaders homepage and paste the full link into the input box.',
-            url: `${SITE_ORIGIN}/`,
-          },
-          {
-            '@type': 'HowToStep',
-            position: 3,
-            name: 'Click the Download Button',
-            text: 'Click "Analyze Link". The tool will process the link and fetch available download options from Facebook.',
-            url: `${SITE_ORIGIN}/`,
-          },
-          {
-            '@type': 'HowToStep',
-            position: 4,
-            name: 'Choose Video Quality',
-            text: 'Select HD for higher quality or SD for a smaller file size. HD is recommended for larger screens.',
-            url: USER_GUIDE_URL,
-          },
-          {
-            '@type': 'HowToStep',
-            position: 5,
-            name: 'Save the Video to Your Device',
-            text: 'Click Download for your chosen quality. The video saves directly to your device downloads folder.',
-            url: USER_GUIDE_URL,
-          },
+          { '@type': 'HowToStep', position: 1, name: 'Open your video', text: 'Go to your profile or Page and open a video that you uploaded.', url: `${USER_GUIDE_URL}#single-video` },
+          { '@type': 'HowToStep', position: 2, name: 'Open the post menu', text: 'Tap or click the three-dot menu at the top right of the post.', url: `${USER_GUIDE_URL}#single-video` },
+          { '@type': 'HowToStep', position: 3, name: 'Choose Download video', text: 'Select Download video. Facebook saves the file to your device downloads folder or camera roll.', url: `${USER_GUIDE_URL}#single-video` },
         ],
       }),
     },
@@ -448,14 +243,18 @@ export function buildUserGuideJsonLd() {
       id: 'userguide-faq',
       data: ctx({
         '@type': 'FAQPage',
-        mainEntity: faqEntities,
+        mainEntity: USER_GUIDE_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
       }),
     },
     {
       id: 'userguide-breadcrumb',
       data: breadcrumbTrail([
         { name: 'Home', url: `${SITE_ORIGIN}/` },
-        { name: 'User Guide', url: USER_GUIDE_URL },
+        { name: 'Download Your Own Videos', url: USER_GUIDE_URL },
       ]),
     },
   ];
@@ -478,9 +277,9 @@ export function buildBlogIndexJsonLd() {
         '@type': 'CollectionPage',
         '@id': `${url}#webpage`,
         url,
-        name: 'Facebook Video Downloader Guides & Tips | FB Video Downloaders',
+        name: 'Facebook Video Guides for Creators | FB Video Guides Blog',
         description:
-          'Read simple Facebook video downloading guides, privacy tips, HD quality help, mobile advice, and safe usage tips.',
+          'Guides on editing Facebook videos, turning them into Reels and Shorts, choosing formats, and understanding copyright rules.',
         isPartOf: webSitePartOf(),
         publisher: orgPublisher(),
         inLanguage: 'en-US',
